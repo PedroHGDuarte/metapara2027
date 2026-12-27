@@ -67,15 +67,15 @@ st.markdown("""
 .block-container {
     padding-top: 1rem !important;
     padding-bottom: 1rem !important;
-    padding-left: 0.4rem !important;
-    padding-right: 0.4rem !important;
+    padding-left: 0.3rem !important;
+    padding-right: 0.3rem !important;
     max-width: 100% !important;
 }
 
 /* Força todas as linhas de colunas a ficarem lado a lado (não empilhar no celular) */
 div[data-testid="stHorizontalBlock"] {
     flex-wrap: nowrap !important;
-    gap: 0.2rem !important;
+    gap: 0.15rem !important;
     align-items: stretch !important;
 }
 
@@ -85,12 +85,12 @@ div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {
     flex: 1 1 0 !important;
 }
 
-/* Botões da grade: quadrados, sem padding, fonte adaptável */
+/* Botões da grade: quadrados, sem padding, sem cortar texto */
 div.grade-depositos div[data-testid="stButton"] > button {
     width: 100% !important;
     aspect-ratio: 1 / 1;
     padding: 0 !important;
-    font-size: clamp(9px, 2.6vw, 16px) !important;
+    font-size: clamp(8px, 2.4vw, 16px) !important;
     font-weight: 600;
     border: 1px solid #333;
     border-radius: 2px;
@@ -102,7 +102,25 @@ div.grade-depositos div[data-testid="stButton"] > button {
     align-items: center;
     justify-content: center;
     line-height: 1;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: nowrap !important;
 }
+
+/* Garante que o texto interno do botão não seja cortado com "..." */
+div.grade-depositos div[data-testid="stButton"] > button p,
+div.grade-depositos div[data-testid="stButton"] > button div {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: nowrap !important;
+    font-size: inherit !important;
+    line-height: 1 !important;
+    width: auto !important;
+    min-width: 0 !important;
+}
+
 div.grade-depositos div[data-testid="stButton"] > button:hover {
     background-color: #f0f0f0;
     border-color: #000;
@@ -113,7 +131,7 @@ div.grade-depositos div[data-testid="stButton"] > button[kind="primary"] {
     border: 1px solid #27ae60 !important;
 }
 
-/* Métricas menores no celular para caberem as 4 lado a lado */
+/* Ajustes específicos para celular */
 @media (max-width: 640px) {
     div[data-testid="stMetricValue"] {
         font-size: 16px !important;
@@ -126,6 +144,12 @@ div.grade-depositos div[data-testid="stButton"] > button[kind="primary"] {
     }
     .stCaption {
         font-size: 12px !important;
+    }
+
+    /* No celular, fonte um pouco menor para caberem 3 dígitos sem cortar */
+    div.grade-depositos div[data-testid="stButton"] > button {
+        font-size: clamp(7px, 2.1vw, 13px) !important;
+        border-width: 1px !important;
     }
 }
 </style>
