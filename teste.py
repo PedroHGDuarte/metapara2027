@@ -148,7 +148,7 @@ div.grade-depositos div[data-testid="stButton"] > button[kind="primary"] {
 
     /* No celular, fonte um pouco menor para caberem 3 dígitos sem cortar */
     div.grade-depositos div[data-testid="stButton"] > button {
-        font-size: clamp(7px, 2.1vw, 13px) !important;
+        font-size: clamp(6px, 1.8vw, 10px) !important;
         border-width: 1px !important;
     }
 }
