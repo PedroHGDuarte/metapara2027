@@ -90,7 +90,7 @@ div.grade-depositos div[data-testid="stButton"] > button {
     width: 100% !important;
     aspect-ratio: 1 / 1;
     padding: 0 !important;
-    font-size: clamp(8px, 2.4vw, 16px) !important;
+    font-size: clamp(6px, 1.8vw, 10px) !important;
     font-weight: 600;
     border: 1px solid #333;
     border-radius: 2px;
