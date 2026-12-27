@@ -393,7 +393,7 @@ st.progress(total_marcados / 140)
 
 if st.session_state.marcados:
     lista = sorted(st.session_state.marcados)
-    st.write("**Números depositados:**", ", ".join(map(str, lista)))
+    #st.write("**Números depositados:**", ", ".join(map(str, lista)))
     st.success(f"💰 **Total depositado: R$ {soma_total:,.2f}**".replace(",", "X").replace(".", ",").replace("X", "."))
 else:
     st.info("Nenhum depósito marcado ainda. Clique nos números conforme for depositando.")
