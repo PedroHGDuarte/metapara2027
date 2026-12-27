@@ -2,7 +2,11 @@ import sqlite3
 from pathlib import Path
 import streamlit as st
 
-st.set_page_config(page_title="Tabela de Depósitos 1-140", layout="wide")
+st.set_page_config(
+    page_title="Tabela de Depósitos 1-140",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
 st.title("💰 Meta de R$ 9.870,00 - Depósitos 1 a 140")
 st.caption("Clique no número após realizar o depósito. O valor somado é o próprio número marcado.")
 
@@ -54,13 +58,39 @@ init_db()
 if "marcados" not in st.session_state:
     st.session_state.marcados = carregar_marcados()
 
+# ---- CSS responsivo (desktop + celular) ----
 st.markdown("""
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
 <style>
+/* Reduz margens laterais para ganhar espaço no celular */
+.block-container {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+    padding-left: 0.4rem !important;
+    padding-right: 0.4rem !important;
+    max-width: 100% !important;
+}
+
+/* Força todas as linhas de colunas a ficarem lado a lado (não empilhar no celular) */
+div[data-testid="stHorizontalBlock"] {
+    flex-wrap: nowrap !important;
+    gap: 0.2rem !important;
+    align-items: stretch !important;
+}
+
+/* Cada coluna ocupa fração igual e não quebra */
+div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {
+    min-width: 0 !important;
+    flex: 1 1 0 !important;
+}
+
+/* Botões da grade: quadrados, sem padding, fonte adaptável */
 div.grade-depositos div[data-testid="stButton"] > button {
     width: 100% !important;
     aspect-ratio: 1 / 1;
     padding: 0 !important;
-    font-size: 13px;
+    font-size: clamp(9px, 2.6vw, 16px) !important;
     font-weight: 600;
     border: 1px solid #333;
     border-radius: 2px;
@@ -71,6 +101,7 @@ div.grade-depositos div[data-testid="stButton"] > button {
     display: flex;
     align-items: center;
     justify-content: center;
+    line-height: 1;
 }
 div.grade-depositos div[data-testid="stButton"] > button:hover {
     background-color: #f0f0f0;
@@ -80,6 +111,22 @@ div.grade-depositos div[data-testid="stButton"] > button[kind="primary"] {
     background-color: #2ecc71 !important;
     color: white !important;
     border: 1px solid #27ae60 !important;
+}
+
+/* Métricas menores no celular para caberem as 4 lado a lado */
+@media (max-width: 640px) {
+    div[data-testid="stMetricValue"] {
+        font-size: 16px !important;
+    }
+    div[data-testid="stMetricLabel"] {
+        font-size: 11px !important;
+    }
+    h1 {
+        font-size: 20px !important;
+    }
+    .stCaption {
+        font-size: 12px !important;
+    }
 }
 </style>
 """, unsafe_allow_html=True)
