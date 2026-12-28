@@ -1,0 +1,23 @@
+-- depositos.db
+-- Banco de dados SQLite para o app Streamlit "Tabela de Depósitos 1-140"
+-- Execute este script uma vez para criar o arquivo do banco, ou simplesmente deixe a função init_db() do app criá-lo.
+
+PRAGMA foreign_keys = OFF;
+
+BEGIN TRANSACTION;
+
+CREATE TABLE IF NOT EXISTS depositos (
+    numero INTEGER PRIMARY KEY,
+    marcado INTEGER NOT NULL DEFAULT 1
+);
+
+-- Popula todos os 140 slots de depósito como marcados (1 = depositado)
+WITH RECURSIVE seq(n) AS (
+    SELECT 1
+    UNION ALL
+    SELECT n + 1 FROM seq WHERE n < 140
+)
+INSERT OR REPLACE INTO depositos (numero, marcado)
+SELECT n, 1 FROM seq;
+
+COMMIT;
